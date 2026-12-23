@@ -16,19 +16,32 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download verified CC0 GLB assets
         run: |
-          mkdir -p assets/imported/club assets/imported/home
+          mkdir -p assets/imported/club assets/imported/home assets/imported/city assets/imported/traffic
           curl -L --fail --retry 3 "https://cdn.3dassets.dev/assets/34142/v1/model.glb" -o assets/imported/club/nightclub_main_room.glb
           curl -L --fail --retry 3 "https://cdn.3dassets.dev/assets/17236/v1/model.glb" -o assets/imported/home/cozy_home_interiors_starter.glb
           test -s assets/imported/club/nightclub_main_room.glb
           test -s assets/imported/home/cozy_home_interiors_starter.glb
-          file assets/imported/club/nightclub_main_room.glb
-          file assets/imported/home/cozy_home_interiors_starter.glb
+          curl -L --fail --retry 3 "https://cdn.mint.gg/owned-artifacts/6ec42ed9cc0e25dd14f4b0562e7d9a44b6bf9f6d78f137e19a7308e2bf79fe38" -o assets/imported/city/downtown_city_diorama.glb
+          curl -L --fail --retry 3 "https://cdn.mint.gg/owned-artifacts/344966f3f7e93949ec04f2784ab0794af65a7be9d2b60511ea62427061bbccae" -o assets/imported/city/glass_skyscraper_tower.glb
+          curl -L --fail --retry 3 "https://cdn.mint.gg/owned-artifacts/755780e1d5ce97112c255008026282102e9467e74457754a84561f0cd90d16dc" -o assets/imported/city/city_block_corner_building.glb
+          curl -L --fail --retry 3 "https://cdn.mint.gg/owned-artifacts/00d4467ed561c23799bb3e79a724a2a51e389106aa2bab6a3a371b38f04190f7" -o assets/imported/city/four_way_road_intersection.glb
+          curl -L --fail --retry 3 "https://cdn.mint.gg/owned-artifacts/71b6d6e726428d5a8b44cc9c1bced7c85dfd44b919fd3645c79ecf11e3de98e5" -o assets/imported/city/asphalt_road_segment.glb
+          curl -L --fail --retry 3 "https://cdn.mint.gg/owned-artifacts/42a0f99062bfefa9120f20c6cc3c3697fb1585c9099beef04576a3668bbfea78" -o assets/imported/traffic/black_city_car.glb
+          curl -L --fail --retry 3 "https://cdn.mint.gg/owned-artifacts/61cc50d5a53f04b70873b4048280e19dcd3c07806ef19a7b7fe96adb1ad4b49a" -o assets/imported/traffic/city_transit_bus.glb
+          for f in assets/imported/{club,home,city,traffic}/*.glb; do test -s "$f"; file "$f"; done
       - name: Record imported assets
         run: |
           cat > assets/imported/IMPORT_STATUS.md <<'EOF'
           # Imported assets
           - nightclub_main_room.glb: CC0 1.0, 3DAssets.dev, 12 x 10 m nightclub main room.
-          - cozy_home_interiors_starter.glb: CC0 1.0, 129-piece furnished home interior starter scene.
+          - cozy_home_interiors_starter.glb: CC0 1.0, furnished home interior starter.
+          - downtown_city_diorama.glb: CC0 1.0, realistic city skyline.
+          - glass_skyscraper_tower.glb: CC0 1.0, realistic glass tower.
+          - city_block_corner_building.glb: CC0 1.0, realistic city corner building.
+          - four_way_road_intersection.glb: CC0 1.0, realistic intersection.
+          - asphalt_road_segment.glb: CC0 1.0, modular asphalt street.
+          - black_city_car.glb: CC0 1.0, city car.
+          - city_transit_bus.glb: CC0 1.0, transit bus.
           Downloaded by GitHub Actions. These are source assets, not yet final art direction.
           EOF
       - name: Commit imported assets

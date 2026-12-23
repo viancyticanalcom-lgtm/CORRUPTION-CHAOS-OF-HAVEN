@@ -2,6 +2,9 @@ name: Import free CC0 3D assets
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-assets.yml'
 
 permissions:
   contents: write

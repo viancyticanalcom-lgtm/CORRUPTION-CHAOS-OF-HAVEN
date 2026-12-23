@@ -1,0 +1,37 @@
+name: Import free CC0 3D assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verified CC0 GLB assets
+        run: |
+          mkdir -p assets/imported/club assets/imported/home
+          curl -L --fail --retry 3 "https://cdn.3dassets.dev/assets/34142/v1/model.glb" -o assets/imported/club/nightclub_main_room.glb
+          curl -L --fail --retry 3 "https://cdn.3dassets.dev/assets/17236/v1/model.glb" -o assets/imported/home/cozy_home_interiors_starter.glb
+          test -s assets/imported/club/nightclub_main_room.glb
+          test -s assets/imported/home/cozy_home_interiors_starter.glb
+          file assets/imported/club/nightclub_main_room.glb
+          file assets/imported/home/cozy_home_interiors_starter.glb
+      - name: Record imported assets
+        run: |
+          cat > assets/imported/IMPORT_STATUS.md <<'EOF'
+          # Imported assets
+          - nightclub_main_room.glb: CC0 1.0, 3DAssets.dev, 12 x 10 m nightclub main room.
+          - cozy_home_interiors_starter.glb: CC0 1.0, 129-piece furnished home interior starter scene.
+          Downloaded by GitHub Actions. These are source assets, not yet final art direction.
+          EOF
+      - name: Commit imported assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/imported
+          git commit -m "Import verified CC0 3D assets" || echo "No asset changes"
+          git push

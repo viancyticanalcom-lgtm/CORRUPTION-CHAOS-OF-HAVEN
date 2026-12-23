@@ -57,4 +57,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/imported
           git commit -m "Import verified CC0 3D assets" || echo "No asset changes"
+          git pull --rebase origin main
           git push

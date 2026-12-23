@@ -59,6 +59,11 @@ func _build_city() -> void:
 
 func _build_home() -> void:
 	_add_ground(root_area, Vector3.ZERO, Vector3(18, 0.3, 14), Color("#34383b"))
+	var home_asset := load("res://assets/imported/home/cozy_home_interiors_starter.glb") if ResourceLoader.exists("res://assets/imported/home/cozy_home_interiors_starter.glb") else null
+	if home_asset is PackedScene:
+		var home_instance := home_asset.instantiate()
+		home_instance.position = Vector3(0, 0.2, 0)
+		root_area.add_child(home_instance)
 	_add_box(root_area, Vector3(0, 2, 0), Vector3(10, 4, 8), Color("#77736e"))
 	_add_box(root_area, Vector3(0, 4.2, 0), Vector3(10.5, 0.35, 8.5), Color("#24282d"))
 	_add_box(root_area, Vector3(0, 1.5, 4.08), Vector3(2.2, 2.7, 0.15), Color("#292d32"))
@@ -68,6 +73,15 @@ func _build_home() -> void:
 
 func _build_club() -> void:
 	_add_ground(root_area, Vector3.ZERO, Vector3(24, 0.3, 22), Color("#171719"))
+	var club_asset := load("res://assets/imported/club/nightclub_main_room.glb") if ResourceLoader.exists("res://assets/imported/club/nightclub_main_room.glb") else null
+	if club_asset is PackedScene:
+		var club_instance := club_asset.instantiate()
+		club_instance.position = Vector3(0, 0.2, -1)
+		root_area.add_child(club_instance)
+		_add_label(root_area, "ZONAS PRIVADAS / VIP / OFICINAS", Vector3(0, 1.8, 7))
+		_add_label(root_area, "CORREDOR DE SERVICIO RESTRINGIDO", Vector3(0, 1.8, -8))
+		_add_label(root_area, "EL VELO SIGUE CERRADO", Vector3(0, 3.0, -11))
+		return
 	_add_box(root_area, Vector3(0, 3.5, 0), Vector3(18, 7, 14), Color("#242326"))
 	_add_box(root_area, Vector3(0, 7.1, 0), Vector3(18.5, 0.35, 14.5), Color("#101014"))
 	_add_box(root_area, Vector3(0, 2.2, 7.08), Vector3(7, 4.4, 0.18), Color("#09090b"))
@@ -81,6 +95,11 @@ func _build_club() -> void:
 	# The infernal domain is deliberately absent until the narrative veil event.
 
 func _build_lighting() -> void:
+	var camera := Camera3D.new()
+	camera.position = Vector3(0, 13, 22)
+	camera.look_at(Vector3.ZERO, Vector3.UP)
+	camera.current = true
+	root_area.add_child(camera)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -28, 0)
 	sun.light_energy = 0.65 if active_area == CITY_SCENE else 0.35

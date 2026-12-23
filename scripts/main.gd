@@ -53,6 +53,7 @@ func _build_city() -> void:
 	_add_glb("res://assets/imported/traffic/black_city_car.glb", Vector3(-7, 0.1, 10), Vector3(2.4, 2.4, 2.4))
 	_add_glb("res://assets/imported/traffic/black_city_car.glb", Vector3(8, 0.1, -10), Vector3(2.4, 2.4, 2.4))
 	_add_glb("res://assets/imported/traffic/city_transit_bus.glb", Vector3(4, 0.1, 28), Vector3(2.8, 2.8, 2.8))
+	_add_glb("res://assets/imported/npc/group_of_people.glb", Vector3(5, 0.1, -9), Vector3(1.5, 1.5, 1.5))
 	_add_label(root_area, "DISTRITO NOCTURNO", Vector3(0, 6, -16))
 	_add_label(root_area, "CASA DE DARCK", Vector3(-23, 5, 8))
 	_add_label(root_area, "CLUB DE ADRY", Vector3(23, 5, 8))
@@ -81,6 +82,11 @@ func _build_club() -> void:
 	_add_label(root_area, "PRIVADOS", Vector3(10, 4.5, 0))
 	_add_label(root_area, "VIP / OFICINAS", Vector3(0, 4.5, 10))
 	_add_label(root_area, "PASILLO DE SERVICIO RESTRINGIDO", Vector3(0, 1.5, -10))
+	_add_glb("res://assets/imported/npc/security_guard.glb", Vector3(0, 0.2, 11), Vector3.ONE)
+	_add_glb("res://assets/imported/npc/man_black_suit.glb", Vector3(7, 0.2, 3), Vector3.ONE)
+	_add_glb("res://assets/imported/npc/businesswoman.glb", Vector3(-7, 0.2, 3), Vector3.ONE)
+	_add_glb("res://assets/imported/npc/woman_casual.glb", Vector3(-10, 0.2, -3), Vector3.ONE)
+	_add_glb("res://assets/imported/npc/group_of_people.glb", Vector3(0, 0.2, -4), Vector3(1.1, 1.1, 1.1))
 	_add_label(root_area, "EL VELO SIGUE CERRADO", Vector3(0, 3.0, -12))
 
 func _build_lighting() -> void:

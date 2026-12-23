@@ -17,3 +17,11 @@ All models listed here are free GLB assets under CC0 1.0 Universal. They may be 
 The Mint models are realistic GLB files with embedded textures. Their source pages identify the files as CC0 1.0. The assets are source building blocks; final scene composition, collisions, lighting, NPCs and game behavior are separate development tasks.
 
 The Quaternius Downtown City MegaKit remains an optional larger modular expansion. Its free standard ZIP is distributed through itch.io's free download flow and is not included in the automated downloader.
+
+| Security Guard | `assets/imported/npc/security_guard.glb` | [Mint](https://mint.gg/free-3d-models/security-guard-character), club entrance guard |
+| Woman in Casual Clothes | `assets/imported/npc/woman_casual.glb` | [Mint](https://mint.gg/free-3d-models/woman-in-casual-clothes), adult club guest / staff crowd figure |
+| Businesswoman | `assets/imported/npc/businesswoman.glb` | [Mint](https://mint.gg/free-3d-models/businesswoman-character), VIP / business visitor |
+| Man in Black Suit | `assets/imported/npc/man_black_suit.glb` | [Mint](https://mint.gg/free-3d-models/man-in-black-suit), wealthy VIP customer |
+| Group of People | `assets/imported/npc/group_of_people.glb` | [Mint](https://mint.gg/free-3d-models/group-of-people), city / club crowd dressing |
+
+NPC note: these five Mint figures are static, unrigged GLB models. They are included as visual population and are not yet animated or interactive. NPC animation, navigation, schedules, dialogue and distinct identities remain future gameplay work.

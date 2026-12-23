@@ -44,8 +44,6 @@ func _build_ui() -> void:
 func _build_city() -> void:
 	_add_ground(root_area, Vector3(0, -0.2, 0), Vector3(120, 0.4, 120), Color("#24272b"))
 	_add_glb("res://assets/imported/city/four_way_road_intersection.glb", Vector3(0, 0.05, 0), Vector3(9, 9, 9))
-	_add_glb("res://assets/imported/city/asphalt_road_segment.glb", Vector3(0, 0.02, -23), Vector3(10, 10, 10))
-	_add_glb("res://assets/imported/city/asphalt_road_segment.glb", Vector3(0, 0.02, 23), Vector3(10, 10, 10))
 	_add_glb("res://assets/imported/city/city_block_corner_building.glb", Vector3(-25, 0, -15), Vector3(8, 8, 8))
 	_add_glb("res://assets/imported/city/city_block_corner_building.glb", Vector3(25, 0, 16), Vector3(8, 8, 8))
 	_add_glb("res://assets/imported/city/glass_skyscraper_tower.glb", Vector3(-28, 0, 25), Vector3(9, 9, 9))
@@ -91,7 +89,13 @@ func _build_club() -> void:
 
 func _build_lighting() -> void:
 	var camera := Camera3D.new()
-	camera.position = Vector3(0, 17, 29)
+	match active_area:
+		CITY_SCENE:
+			camera.position = Vector3(0, 38, 62)
+		HOME_SCENE:
+			camera.position = Vector3(0, 8, 14)
+		CLUB_SCENE:
+			camera.position = Vector3(0, 12, 23)
 	camera.look_at(Vector3.ZERO, Vector3.UP)
 	camera.current = true
 	root_area.add_child(camera)
